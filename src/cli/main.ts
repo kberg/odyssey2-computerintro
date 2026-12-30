@@ -2,7 +2,7 @@
 import {readFileSync} from 'node:fs';
 import {parseArgs} from 'node:util';
 import {Computer} from '../core/computer.ts';
-import {parseHex} from '../core/program.ts';
+import {assemble} from '../core/assembler.ts';
 import {play} from './play.ts';
 import {runBatch} from './batch.ts';
 
@@ -51,7 +51,7 @@ function parseCommandLine(): {file: string; speed: number} | undefined {
 function loadProgram(file: string): Computer {
   const computer = new Computer();
   try {
-    computer.load(parseHex(readFileSync(file, 'utf8')));
+    computer.load(assemble(readFileSync(file, 'utf8')));
   } catch (e) {
     throw new UsageError(`${file}: ${(e as Error).message}`);
   }

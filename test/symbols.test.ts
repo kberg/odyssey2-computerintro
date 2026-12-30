@@ -1,18 +1,6 @@
 import assert from 'node:assert/strict';
 import {describe, it} from 'node:test';
-import {parseHex} from '../src/core/program.ts';
 import {keyCode, symbolText} from '../src/core/symbols.ts';
-
-describe('parseHex', () => {
-  it('ignores separators and comments', () => {
-    assert.deepEqual([...parseHex('; title\n603a, 61 0C ; blank\r\n\nff')], [0x60, 0x3a, 0x61, 0x0c, 0xff]);
-  });
-
-  it('says where the mistake is', () => {
-    assert.throws(() => parseHex('60\n6'), /Line 2: "6"/);
-    assert.throws(() => parseHex('60 XY'), /Line 1: "XY"/);
-  });
-});
 
 describe('symbols', () => {
   // From the key code table in the manual.

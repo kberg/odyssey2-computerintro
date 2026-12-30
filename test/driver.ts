@@ -1,10 +1,10 @@
 import {readFileSync} from 'node:fs';
 import {Computer} from '../src/core/computer.ts';
-import {parseHex} from '../src/core/program.ts';
+import {assemble} from '../src/core/assembler.ts';
 import {keyCode, symbolText} from '../src/core/symbols.ts';
 
 export function readSample(name: string): Uint8Array {
-  return parseHex(readFileSync(new URL(`../samples/${name}.oci`, import.meta.url), 'utf8'));
+  return assemble(readFileSync(new URL(`../samples/${name}.oci`, import.meta.url), 'utf8'));
 }
 
 /** Makes a random source that causes RND to load each of these numbers in turn. */
@@ -27,8 +27,8 @@ export class Driver {
     return new Driver(readSample(name), random);
   }
 
-  static hex(source: string, random?: () => number): Driver {
-    return new Driver(parseHex(source), random);
+  static source(source: string, random?: () => number): Driver {
+    return new Driver(assemble(source), random);
   }
 
   /** Runs until the program needs a key or stops, and returns which. */

@@ -5,7 +5,7 @@ import {Driver, sequence} from './driver.ts';
 
 /** Runs to a halt, and returns the accumulator. */
 function accumulatorAfter(source: string, random?: () => number): number {
-  const driver = Driver.hex(`${source} FF`, random);
+  const driver = Driver.source(`${source} FF`, random);
   assert.equal(driver.run(), 'halted');
   return driver.computer.accumulator;
 }
@@ -28,7 +28,7 @@ describe('arithmetic', () => {
     assert.equal(accumulatorAfter('60 03 61 04 80'), 0x34);
     assert.equal(accumulatorAfter('6F 03 60 04 8F'), 0x34, 'register F pairs with 0');
 
-    const {computer} = Driver.hex('62 34 92 B0 BF FF');
+    const {computer} = Driver.source('62 34 92 B0 BF FF');
     for (let i = 0; i < 4; i++) {
       computer.step();
     }
@@ -46,7 +46,7 @@ describe('arithmetic', () => {
 describe('control flow', () => {
   /** Runs the setup and then a branch to step 20, and returns whether it was taken. */
   function branches(setup: string, branch: string): boolean {
-    const driver = Driver.hex(`${setup} ${branch} 20 FF`);
+    const driver = Driver.source(`${setup} ${branch} 20 FF`);
     driver.computer.memory[20] = 0xff;
     assert.equal(driver.run(), 'halted');
     return driver.computer.programCounter === 20;
@@ -76,7 +76,7 @@ describe('control flow', () => {
   });
 
   it('carries on from step 99 to step 00', () => {
-    const {computer} = Driver.hex('12 99');
+    const {computer} = Driver.source('12 99');
     computer.step();
     assert.equal(computer.programCounter, 99);
     computer.step();
@@ -84,7 +84,7 @@ describe('control flow', () => {
   });
 
   it('MOV reads the step in register C and increments it', () => {
-    const driver = Driver.hex('6C 04 09 FF 77');
+    const driver = Driver.source('6C 04 09 FF 77');
     driver.run();
     assert.equal(driver.computer.accumulator, 0x77);
     assert.equal(driver.computer.registers[0x0c], 0x05);
@@ -93,7 +93,7 @@ describe('control flow', () => {
 
 describe('input and output', () => {
   it('waits, unchanged, until a key is pressed', () => {
-    const {computer} = Driver.hex('73 04 FF');
+    const {computer} = Driver.source('73 04 FF');
     assert.deepEqual(computer.step(), {kind: 'waiting'});
     assert.deepEqual(computer.step(), {kind: 'waiting'});
     assert.equal(computer.programCounter, 0);
@@ -105,14 +105,14 @@ describe('input and output', () => {
   });
 
   it('ignores a key it is not waiting for', () => {
-    const {computer} = Driver.hex('00 04');
+    const {computer} = Driver.source('00 04');
     assert.equal(computer.pressKey(0x20), false);
     assert.equal(computer.programCounter, 0);
     assert.equal(computer.accumulator, 0);
   });
 
   it('outputs at register B, then moves right and wraps', () => {
-    const {computer} = Driver.hex('6B 09 60 20 C0 C0 C0');
+    const {computer} = Driver.source('6B 09 60 20 C0 C0 C0');
     computer.step();
     computer.step();
     assert.deepEqual(computer.step(), {kind: 'output', position: 9, symbol: 0x20});
@@ -122,13 +122,13 @@ describe('input and output', () => {
   });
 
   it('reports a buzz', () => {
-    assert.deepEqual(Driver.hex('05').computer.step(), {kind: 'buzz'});
+    assert.deepEqual(Driver.source('05').computer.step(), {kind: 'buzz'});
   });
 });
 
 describe('stopping', () => {
   it('stays on a HLT, and continues once it is replaced', () => {
-    const driver = Driver.hex('03 FF FF');
+    const driver = Driver.source('03 FF FF');
     assert.equal(driver.run(), 'halted');
     assert.equal(driver.run(), 'halted');
     assert.equal(driver.computer.programCounter, 1);
@@ -140,7 +140,7 @@ describe('stopping', () => {
   });
 
   it('stays on a byte that is not an instruction', () => {
-    const {computer} = Driver.hex('06');
+    const {computer} = Driver.source('06');
     assert.deepEqual(computer.step(), {kind: 'illegal', opcode: 0x06});
     assert.equal(computer.programCounter, 0);
   });
@@ -161,7 +161,7 @@ describe('loading', () => {
   });
 
   it('reset keeps the program and clears the rest', () => {
-    const driver = Driver.hex('6B 03 60 20 C0 90 FF');
+    const driver = Driver.source('6B 03 60 20 C0 90 FF');
     driver.run();
     driver.computer.reset();
     assert.equal(driver.screen, ' '.repeat(11));
