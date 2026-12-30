@@ -17,6 +17,23 @@ It needs Node 24 or later, which runs TypeScript directly. There is no build.
 Type to press keys, and Ctrl-C to quit. `*` is the times key, Enter is ENTER, and
 Backspace is CLEAR. `--speed` sets the number of steps per second.
 
+### In the browser
+
+```
+oci run samples/message.oci --web
+```
+
+This opens a page that is already playing the program, with the cartridge's own
+graphics and a buzzer. Browsers keep the buzzer silent until you click or type.
+
+Typing goes to the program. The page restarts whenever you save the file, so you
+can edit it in one window and watch it in the other.
+
+It is also a debugger. Click a step number to pause there. F8 pauses and runs, and
+F10 runs one step.
+
+### In a script
+
 Piping in the keys runs at full speed and prints the final screen:
 
 ```
@@ -30,7 +47,9 @@ npm test
 npm run typecheck
 ```
 
-The emulator is in `src/core`, which does no I/O. The command line is in `src/cli`.
+The emulator is in `src/core`, which does no I/O. The command line is in `src/cli`,
+along with the server for the page, which is in `src/web`. The server removes the
+types from the TypeScript as it sends it.
 
 ## Programs
 
@@ -75,5 +94,6 @@ Assumed:
 * `PAK` uses only the low digit of each register.
 * `PAK.F`, `UNP.F` pair register F with register 0.
 * Output past the right edge wraps around. On a console it looks odd.
+* In the browser, each buzz ends with a tenth of a second of silence.
 * It runs 1000 steps per second. The console's speed is unknown.
 * A byte that isn't an instruction stops the program.

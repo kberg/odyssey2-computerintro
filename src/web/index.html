@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Computer Intro!</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/web/page.ts"></script>
+</head>
+<body>
+  <canvas id="screen" role="img" aria-label="The computer's screen"></canvas>
+  <div id="controls">
+    <button id="run" title="F8">Pause</button>
+    <button id="step" title="F10">Step</button>
+    <button id="restart">Restart</button>
+    <label>Speed
+      <select id="speed"></select>
+    </label>
+    <span id="status" role="status"></span>
+  </div>
+  <p id="error" role="alert" hidden></p>
+  <main>
+    <section>
+      <h2 id="name"></h2>
+      <ol id="source"></ol>
+    </section>
+    <aside>
+      <h2>Computer</h2>
+      <table id="state"></table>
+    </aside>
+  </main>
+</body>
+</html>

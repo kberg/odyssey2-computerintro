@@ -5,13 +5,17 @@ import {Computer} from '../core/computer.ts';
 import {assemble} from '../core/assembler.ts';
 import {play} from './play.ts';
 import {runBatch} from './batch.ts';
+import {openBrowser, serve} from './serve.ts';
 
 const DEFAULT_SPEED = 1000;
 
-const USAGE = `Usage: oci run <program> [--speed <steps per second>]
+const USAGE = `Usage: oci run <program> [--web] [--speed <steps per second>]
 
 Plays a Computer Intro! program in the terminal. Ctrl-C quits.
 The default speed is ${DEFAULT_SPEED}.
+
+  --web  Play it in the browser instead, with a debugger. It restarts whenever
+         the file is saved.
 
 If keys are piped in, it runs at full speed and prints the final screen:
 
@@ -21,13 +25,14 @@ If keys are piped in, it runs at full speed and prints the final screen:
 /** A mistake in how the command was used, as opposed to a bug. */
 class UsageError extends Error {}
 
-function parseCommandLine(): {file: string; speed: number} | undefined {
+function parseCommandLine(): {file: string; speed: number; web: boolean} | undefined {
   let parsed;
   try {
     parsed = parseArgs({
       allowPositionals: true,
       options: {
         speed: {type: 'string', default: String(DEFAULT_SPEED)},
+        web: {type: 'boolean', default: false},
         help: {type: 'boolean', short: 'h', default: false},
       },
     });
@@ -45,7 +50,7 @@ function parseCommandLine(): {file: string; speed: number} | undefined {
   if (!Number.isFinite(speed) || speed <= 0) {
     throw new UsageError(`"${parsed.values.speed}" is not a speed`);
   }
-  return {file, speed};
+  return {file, speed, web: parsed.values.web};
 }
 
 function loadProgram(file: string): Computer {
@@ -65,6 +70,12 @@ async function main(): Promise<number> {
     return 0;
   }
   const computer = loadProgram(args.file);
+  if (args.web) {
+    const {url} = await serve(args.file, args.speed);
+    process.stdout.write(`Playing ${args.file} at ${url}\nCtrl-C to quit\n`);
+    openBrowser(url);
+    return 0; // The server keeps the process alive.
+  }
   const end = process.stdin.isTTY && process.stdout.isTTY ?
     await play(computer, args.speed, process.stdin, process.stdout) :
     await runBatch(computer, process.stdin, process.stdout);

@@ -15,6 +15,8 @@ const SYMBOLS: readonly string[] = [
   '⑩', '●', '☺', '☺', '☻', '☻', '→', '♠', '◢', '◣', '☺', '\\', '⊥', '✈', '⛴',
 ];
 
+export const SYMBOL_COUNT = SYMBOLS.length;
+
 export const BLANK = 0x0c;
 
 /** Keys on a modern keyboard that stand in for ones only the Odyssey 2 has. */

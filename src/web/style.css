@@ -1,0 +1,106 @@
+:root {
+  color-scheme: dark;
+  --ground: #17191c;
+  --panel: #202328;
+  --ink: #e6e3da;
+  --quiet: #8d9199;
+  --accent: #f2b33d;
+  --stop: #e5604d;
+  --mono: ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0 auto;
+  padding: 24px 16px;
+  max-width: 1000px;
+  background: var(--ground);
+  color: var(--ink);
+  font: 15px/1.5 system-ui, sans-serif;
+}
+
+#screen {
+  display: block;
+  width: 100%;
+  background: #000;
+  border-radius: 6px;
+  image-rendering: pixelated;
+}
+
+#controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+#controls label { color: var(--quiet); }
+#status { margin-left: auto; color: var(--accent); }
+
+button, select {
+  padding: 4px 12px;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid #3a3f47;
+  border-radius: 4px;
+  font: inherit;
+}
+
+button { min-width: 80px; cursor: pointer; }
+button:hover { border-color: var(--quiet); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+#error {
+  padding: 8px 12px;
+  border-left: 3px solid var(--stop);
+  background: var(--panel);
+}
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 210px;
+  gap: 16px;
+}
+
+h2 { margin: 0 0 6px; font-size: 15px; font-weight: 600; }
+
+#source {
+  margin: 0;
+  padding: 8px 0;
+  height: max(300px, calc(100vh - 380px));
+  overflow: auto;
+  background: var(--panel);
+  border-radius: 6px;
+  list-style: none;
+  font: 13px/1.55 var(--mono);
+}
+
+#source li { display: flex; width: max-content; min-width: 100%; min-height: 1.55em; white-space: pre; }
+#source button {
+  flex: none;
+  width: 64px;
+  min-width: 0;
+  padding: 0 12px 0 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  color: var(--quiet);
+  text-align: right;
+}
+#source button:hover { color: var(--stop); }
+#source button[aria-pressed="true"] { background: var(--stop); color: #fff; }
+#source code { padding: 0 12px; font: inherit; }
+#source .comment { color: var(--quiet); }
+#source .current { background: #4a3c1c; }
+
+#state { width: 100%; border-collapse: collapse; background: var(--panel); border-radius: 6px; }
+#state th { padding: 1px 12px; color: var(--quiet); font-weight: 400; text-align: left; }
+#state td { padding: 1px 12px; font: 13px/1.55 var(--mono); text-align: right; }
+#state .symbol { color: var(--quiet); width: 40px; }
+
+@media (max-width: 640px) {
+  main { grid-template-columns: minmax(0, 1fr); }
+  #source { height: 300px; }
+}

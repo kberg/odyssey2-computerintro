@@ -33,15 +33,25 @@ function fail(line: number, message: string): never {
   throw new Error(`Line ${line}: ${message}`);
 }
 
+export type Assembly = {
+  bytes: Uint8Array;
+  /** The line of the source, counting from 1, that each byte came from. */
+  lines: number[];
+};
+
 class Assembler {
   private readonly bytes: number[] = [];
+  private readonly lines: number[] = [];
   private readonly labels = new Map<string, number>();
   private readonly references: Reference[] = [];
 
-  assemble(source: string): Uint8Array {
+  assemble(source: string): Assembly {
     source.split('\n').forEach((text, index) => {
       for (const word of text.replace(/;.*/, '').split(/[\s,]+/).filter((w) => w !== '')) {
         this.addWord(word, index + 1);
+      }
+      while (this.lines.length < this.bytes.length) {
+        this.lines.push(index + 1);
       }
     });
     for (const {label, step, line} of this.references) {
@@ -51,7 +61,7 @@ class Assembler {
       }
       this.bytes[step] = toBcd(target);
     }
-    return Uint8Array.from(this.bytes);
+    return {bytes: Uint8Array.from(this.bytes), lines: this.lines};
   }
 
   private addWord(word: string, line: number): void {
@@ -139,5 +149,10 @@ function register(operand: string, line: number): number {
  * comment that runs to the end of the line. Case only matters in labels.
  */
 export function assemble(source: string): Uint8Array {
+  return assembleWithLines(source).bytes;
+}
+
+/** Like assemble, but also says which line each byte came from. */
+export function assembleWithLines(source: string): Assembly {
   return new Assembler().assemble(source);
 }

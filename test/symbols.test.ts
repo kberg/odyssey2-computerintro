@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {describe, it} from 'node:test';
 import {keyCode, symbolText} from '../src/core/symbols.ts';
+import {glyph} from '../src/web/font.ts';
 
 describe('symbols', () => {
   // From the key code table in the manual.
@@ -27,5 +28,17 @@ describe('symbols', () => {
     assert.equal(keyCode('●'), undefined);
     assert.equal(keyCode('~'), undefined);
     assert.equal(symbolText(0x3f), '�');
+  });
+});
+
+describe('glyph', () => {
+  it('draws a symbol', () => {
+    assert.deepEqual(glyph(0x0e), [0xc0, 0xc0, 0xc0, 0xc0, 0xc0, 0xc0, 0xfe]);
+  });
+
+  it('draws something for every byte', () => {
+    for (let code = 0; code < 256; code++) {
+      assert.equal(glyph(code).length, 7);
+    }
   });
 });
