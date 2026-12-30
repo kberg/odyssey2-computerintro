@@ -3,15 +3,34 @@
 An emulator for the computer inside the Odyssey 2 *Computer Intro!* cartridge.
 It replaces a Java version from 2009, which is in the git history up to 1e0c01c.
 
-So far it is only the core, in `src/core`. There is no way to play a program yet.
+## Playing
 
 ```
 npm install
+npm link
+oci run samples/message.oci
+```
+
+`npm link` puts `oci` on your path. Without it, use `src/cli/main.ts` instead.
+It needs Node 24 or later, which runs TypeScript directly. There is no build.
+
+Type to press keys, and Ctrl-C to quit. `*` is the times key, Enter is ENTER, and
+Backspace is CLEAR. `--speed` sets the number of steps per second.
+
+Piping in the keys runs at full speed and prints the final screen:
+
+```
+echo 78 | oci run samples/addition-b.oci
+```
+
+## Development
+
+```
 npm test
 npm run typecheck
 ```
 
-It needs Node 24 or later, which runs TypeScript directly. There is no build.
+The emulator is in `src/core`, which does no I/O. The command line is in `src/cli`.
 
 ## Programs
 
@@ -34,4 +53,5 @@ Assumed:
 * `PAK` uses only the low digit of each register.
 * `PAK.F`, `UNP.F` pair register F with register 0.
 * Output past the right edge wraps around. On a console it looks odd.
+* It runs 1000 steps per second. The console's speed is unknown.
 * A byte that isn't an instruction stops the program.

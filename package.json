@@ -4,6 +4,9 @@
   "private": true,
   "description": "An emulator for the Odyssey 2 Computer Intro! cartridge",
   "type": "module",
+  "bin": {
+    "oci": "src/cli/main.ts"
+  },
   "engines": {
     "node": ">=24"
   },
