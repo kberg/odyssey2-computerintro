@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict';
-import {readdirSync} from 'node:fs';
 import {describe, it} from 'node:test';
-import {Driver, readSample, sequence} from './driver.ts';
+import {Driver, readSample, sampleNames, sequence} from './driver.ts';
 
 const DIGITS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 
@@ -11,10 +10,10 @@ function twoDigits(n: number): string {
 
 describe('samples', () => {
   it('all load', () => {
-    const names = readdirSync(new URL('../samples', import.meta.url));
+    const names = sampleNames();
     assert.equal(names.length, 11);
     for (const name of names) {
-      new Driver(readSample(name.replace('.oci', '')));
+      new Driver(readSample(name));
     }
   });
 

@@ -2,76 +2,76 @@
 ; Answer the sum with two digits, as in 07.
 
 ; Set up the symbols
-6A 0C ; 00 LDV.A.0C  Blank
-68 10 ; 02 LDV.8.10  +
-69 2B ; 04 LDV.9.2B  =
-6C 2D ; 06 LDV.C.2D  N
-6D 17 ; 08 LDV.D.17  O
+         LDV.A.0C          ; Blank
+         LDV.8.10          ; +
+         LDV.9.2B          ; =
+         LDV.C.2D          ; N
+         LDV.D.17          ; O
 
 ; Make up a problem and show it
-08    ; 10 RND
-B0    ; 11 UNP.0     Its two digits are the numbers to add, in 0 and 1
-6B 00 ; 12 LDV.B.00  Start at the left
-C0    ; 14 OUT.0
-C8    ; 15 OUT.8
-C1    ; 16 OUT.1
-00    ; 17 NOP       The console needs a NOP after three outputs
-C9    ; 18 OUT.9
+problem: RND
+         UNP.0             ; Its two digits are the numbers to add, in 0 and 1
+         LDV.B.00          ; Start at the left
+         OUT.0
+         OUT.8
+         OUT.1
+         NOP               ; The console needs a NOP after three outputs
+         OUT.9
 
 ; Work out the answer
-90    ; 19 LDA.0
-E1    ; 20 ADD.1
-A2    ; 21 STO.2     2 holds the right answer
+         LDA.0
+         ADD.1
+         STO.2             ; 2 holds the right answer
 
 ; Read an answer and check it
-73    ; 22 INP.3     First digit
-C3    ; 23 OUT.3
-74    ; 24 INP.4     Second digit
-C4    ; 25 OUT.4
-83    ; 26 PAK.3     Join the digits into one number
-CA    ; 27 OUT.A
-32 45 ; 28 BEQ.2.45  Right
+         INP.3             ; First digit
+         OUT.3
+second:  INP.4             ; Second digit
+         OUT.4
+         PAK.3             ; Join the digits into one number
+         OUT.A
+         BEQ.2.right       ; Right
 
 ; Wrong: say NO and let them try again
-CC    ; 30 OUT.C
-CD    ; 31 OUT.D
-6B 04 ; 32 LDV.B.04  Back to where the answer goes
-73    ; 34 INP.3     First digit of the new answer
-C3    ; 35 OUT.3
-CA    ; 36 OUT.A     Erase the old second digit, and NO
-CA    ; 37 OUT.A
-00    ; 38 NOP       The console needs a NOP after three outputs
-CA    ; 39 OUT.A
-CA    ; 40 OUT.A
-6B 05 ; 41 LDV.B.05  Where the second digit goes
-12 24 ; 43 GTO.24    Read the second digit
+         OUT.C
+         OUT.D
+         LDV.B.04          ; Back to where the answer goes
+         INP.3             ; First digit of the new answer
+         OUT.3
+         OUT.A             ; Erase the old second digit, and NO
+         OUT.A
+         NOP               ; The console needs a NOP after three outputs
+         OUT.A
+         OUT.A
+         LDV.B.05          ; Where the second digit goes
+         GTO.second        ; Read the second digit
 
 ; Right: play a little tune
-05    ; 45 SIG
-14 70 ; 46 GTS.70    Silence
-05    ; 48 SIG
-05    ; 49 SIG
-05    ; 50 SIG
-14 70 ; 51 GTS.70    Silence
-05    ; 53 SIG
-14 70 ; 54 GTS.70    Silence
-14 70 ; 56 GTS.70    Silence
-05    ; 58 SIG
-14 70 ; 59 GTS.70    Silence
-05    ; 61 SIG
+right:   SIG
+         GTS.silence       ; Silence
+         SIG
+         SIG
+         SIG
+         GTS.silence       ; Silence
+         SIG
+         GTS.silence       ; Silence
+         GTS.silence       ; Silence
+         SIG
+         GTS.silence       ; Silence
+         SIG
 
 ; Erase the screen, and make up another problem
-6B 00 ; 62 LDV.B.00  Start at the left
-CA    ; 64 OUT.A     Erase one position
-9B    ; 65 LDA.B     B wraps to 0 after the last position
-13 10 ; 66 BRZ.10    The whole screen is blank
-12 64 ; 68 GTO.64    Erase the next one
+         LDV.B.00          ; Start at the left
+erase:   OUT.A             ; Erase one position
+         LDA.B             ; B wraps to 0 after the last position
+         BRZ.problem       ; The whole screen is blank
+         GTO.erase         ; Erase the next one
 
 ; Subroutine: a short silence, by counting down from 75
-67 00 ; 70 LDV.7.00  Stop at 00
-6E 75 ; 72 LDV.E.75  Count from 75
-9E    ; 74 LDA.E
-00    ; 75 NOP       Only here to take time
-02    ; 76 DEC
-27 75 ; 77 BNE.7.75  Until the count is 00
-07    ; 79 RET
+silence: LDV.7.00          ; Stop at 00
+         LDV.E.75          ; Count from 75
+         LDA.E
+wait:    NOP               ; Only here to take time
+         DEC
+         BNE.7.wait        ; Until the count is 00
+         RET

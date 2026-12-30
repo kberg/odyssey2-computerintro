@@ -1,11 +1,11 @@
 ; Addition A
 ; Press two digits to see their sum.
 
-70    ; 00 INP.0     First number
-04    ; 01 INA       Second number
-E0    ; 02 ADD.0
-B1    ; 03 UNP.1     Split the sum into two digits, in 1 and 2
-6B 00 ; 04 LDV.B.00  Start at the left
-C1    ; 06 OUT.1
-C2    ; 07 OUT.2
-12 00 ; 08 GTO.00    Repeat
+start: INP.0             ; First number
+       INA               ; Second number
+       ADD.0
+       UNP.1             ; Split the sum into two digits, in 1 and 2
+       LDV.B.00          ; Start at the left
+       OUT.1
+       OUT.2
+       GTO.start         ; Repeat

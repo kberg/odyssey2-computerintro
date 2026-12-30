@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
-import {readdirSync, readFileSync} from 'node:fs';
+import {readFileSync} from 'node:fs';
 import {describe, it} from 'node:test';
 import {assemble} from '../src/core/assembler.ts';
+import {readSample, sampleNames} from './driver.ts';
+import {MANUAL_HEX} from './manual_hex.ts';
 
 function hex(source: string): string {
   return Buffer.from(assemble(source)).toString('hex').toUpperCase();
@@ -33,19 +35,6 @@ describe('instructions', () => {
   it('can be mixed with hex', () => {
     assert.equal(hex('LDV.0.3A 61 0C\nOUT.0'), '603A610CC0');
   });
-
-  // The samples are in hex, with the instruction in a comment: "62 13 ; 00 LDV.2.13"
-  it('in the comments of the samples match their hex', () => {
-    let count = 0;
-    for (const name of readdirSync(new URL('../samples', import.meta.url))) {
-      const source = readFileSync(new URL(`../samples/${name}`, import.meta.url), 'utf8');
-      for (const [line, code, instruction] of source.matchAll(/^([0-9A-F ]{5}) ; \d\d ([A-Z]\S+)/gm)) {
-        assert.equal(hex(instruction!), hex(code!), `${name}: ${line}`);
-        count++;
-      }
-    }
-    assert.ok(count > 200, `Only found ${count}`);
-  });
 });
 
 describe('labels', () => {
@@ -68,12 +57,22 @@ describe('labels', () => {
   it('are case sensitive', () => {
     assert.equal(hex('x: NOP X: GTO.x GTO.X'), '0012001201');
   });
+});
 
-  it('assemble Creepy Crawler to the same bytes as the sample', () => {
+describe('programs from the manual', () => {
+  it('assemble to the bytes it prints', () => {
+    const names = sampleNames();
+    assert.deepEqual(names.sort(), Object.keys(MANUAL_HEX).sort());
+    for (const name of names) {
+      const bytes = Buffer.from(readSample(name)).toString('hex').toUpperCase();
+      assert.equal(bytes, MANUAL_HEX[name], name);
+    }
+  });
+
+  it('include the example in the readme', () => {
     const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8');
     const program = /```\n( +LDV\.0\.3A.*?)```/s.exec(readme)![1]!;
-    const sample = readFileSync(new URL('../samples/creepy-crawler.oci', import.meta.url), 'utf8');
-    assert.equal(hex(program), hex(sample));
+    assert.equal(hex(program), MANUAL_HEX['creepy-crawler']);
   });
 });
 

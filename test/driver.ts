@@ -1,7 +1,14 @@
-import {readFileSync} from 'node:fs';
+import {readdirSync, readFileSync} from 'node:fs';
 import {Computer} from '../src/core/computer.ts';
 import {assemble} from '../src/core/assembler.ts';
 import {keyCode, symbolText} from '../src/core/symbols.ts';
+
+/** Returns the name of every sample, without the extension. */
+export function sampleNames(): string[] {
+  return readdirSync(new URL('../samples', import.meta.url))
+    .filter((file) => file.endsWith('.oci'))
+    .map((file) => file.replace('.oci', ''));
+}
 
 export function readSample(name: string): Uint8Array {
   return assemble(readFileSync(new URL(`../samples/${name}.oci`, import.meta.url), 'utf8'));

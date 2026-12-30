@@ -35,7 +35,7 @@ The emulator is in `src/core`, which does no I/O. The command line is in `src/cl
 ## Programs
 
 Programs are text files, in the cartridge's assembly language, hex, or a mix.
-This one is Creepy Crawler, one of the manual's programs:
+The ones in `samples` are from the manual. This is Creepy Crawler:
 
 ```
       LDV.0.3A    ; A man
@@ -57,7 +57,7 @@ last line is `GTO.06`, which works here too.
 Labels are letters, digits and `_`, and their case matters. A label can't be two
 hex digits, like `ad`.
 
-The same program in hex, as in `samples`, is `603A 610C 6B00 C0 C1 05 08 BB 1206`.
+The same program in hex is `603A 610C 6B00 C0 C1 05 08 BB 1206`.
 
 ## Behavior
 

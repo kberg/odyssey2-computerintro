@@ -4,77 +4,77 @@
 ; screen position. What the guesser sees is in 1 to 6: dots, until guessed.
 
 ; Read the word, showing a dot for each letter
-67 01 ; 00 LDV.7.01  Becomes = once the word is guessed
-6B 00 ; 02 LDV.B.00  Start at the left
-79    ; 04 INP.9     First letter
-61 27 ; 05 LDV.1.27  Dot
-C1    ; 07 OUT.1
-7A    ; 08 INP.A     Second letter
-62 27 ; 09 LDV.2.27
-C2    ; 11 OUT.2
-7C    ; 12 INP.C     Third letter
-63 27 ; 13 LDV.3.27
-C3    ; 15 OUT.3
-7D    ; 16 INP.D     Fourth letter
-64 27 ; 17 LDV.4.27
-C4    ; 19 OUT.4
-7E    ; 20 INP.E     Fifth letter
-65 27 ; 21 LDV.5.27
-C5    ; 23 OUT.5
-7F    ; 24 INP.F     Sixth letter
-66 27 ; 25 LDV.6.27
-C6    ; 27 OUT.6
+start:      LDV.7.01          ; Becomes = once the word is guessed
+            LDV.B.00          ; Start at the left
+            INP.9             ; First letter
+            LDV.1.27          ; Dot
+            OUT.1
+            INP.A             ; Second letter
+            LDV.2.27
+            OUT.2
+            INP.C             ; Third letter
+            LDV.3.27
+            OUT.3
+            INP.D             ; Fourth letter
+            LDV.4.27
+            OUT.4
+            INP.E             ; Fifth letter
+            LDV.5.27
+            OUT.5
+            INP.F             ; Sixth letter
+            LDV.6.27
+            OUT.6
 
 ; Show the dots and the letters guessed so far
-6B 00 ; 28 LDV.B.00  Back to the left
-C1    ; 30 OUT.1
-C2    ; 31 OUT.2
-C3    ; 32 OUT.3
-00    ; 33 NOP       The console needs a NOP after three outputs
-C4    ; 34 OUT.4
-C5    ; 35 OUT.5
-C6    ; 36 OUT.6
-00    ; 37 NOP       The console needs a NOP after three outputs
+show:       LDV.B.00          ; Back to the left
+            OUT.1
+            OUT.2
+            OUT.3
+            NOP               ; The console needs a NOP after three outputs
+            OUT.4
+            OUT.5
+            OUT.6
+            NOP               ; The console needs a NOP after three outputs
 
 ; Stop if the word was guessed
-37 00 ; 38 BEQ.7.00  The accumulator is only = after the word is guessed
+            BEQ.7.start       ; The accumulator is only = after the word is guessed
 
 ; Read a guess and compare it to each letter
-04    ; 40 INA
-39 55 ; 41 BEQ.9.55  First letter
-3A 58 ; 43 BEQ.A.58  Second letter
-3C 61 ; 45 BEQ.C.61  Third letter
-3D 64 ; 47 BEQ.D.64  Fourth letter
-3E 67 ; 49 BEQ.E.67  Fifth letter
-3F 70 ; 51 BEQ.F.70  Sixth letter
-12 71 ; 53 GTO.71    Done comparing
+            INA
+            BEQ.9.match1      ; First letter
+check2:     BEQ.A.match2      ; Second letter
+check3:     BEQ.C.match3      ; Third letter
+check4:     BEQ.D.match4      ; Fourth letter
+check5:     BEQ.E.match5      ; Fifth letter
+check6:     BEQ.F.match6      ; Sixth letter
+            GTO.check_dots    ; Done comparing
 
 ; Matches: reveal the letter, then go on to the next comparison
-A1    ; 55 STO.1     First letter
-12 43 ; 56 GTO.43
-A2    ; 58 STO.2     Second letter
-12 45 ; 59 GTO.45
-A3    ; 61 STO.3     Third letter
-12 47 ; 62 GTO.47
-A4    ; 64 STO.4     Fourth letter
-12 49 ; 65 GTO.49
-A5    ; 67 STO.5     Fifth letter
-12 51 ; 68 GTO.51
-A6    ; 70 STO.6     Sixth letter
+match1:     STO.1             ; First letter
+            GTO.check2
+match2:     STO.2             ; Second letter
+            GTO.check3
+match3:     STO.3             ; Third letter
+            GTO.check4
+match4:     STO.4             ; Fourth letter
+            GTO.check5
+match5:     STO.5             ; Fifth letter
+            GTO.check6
+match6:     STO.6             ; Sixth letter
 
 ; See if any dots are left
-68 27 ; 71 LDV.8.27  Dot
-98    ; 73 LDA.8
-31 28 ; 74 BEQ.1.28  Any dot left means keep guessing
-32 28 ; 76 BEQ.2.28
-33 28 ; 78 BEQ.3.28
-34 28 ; 80 BEQ.4.28
-35 28 ; 82 BEQ.5.28
-36 28 ; 84 BEQ.6.28
+check_dots: LDV.8.27          ; Dot
+            LDA.8
+            BEQ.1.show        ; Any dot left means keep guessing
+            BEQ.2.show
+            BEQ.3.show
+            BEQ.4.show
+            BEQ.5.show
+            BEQ.6.show
 
 ; The word is guessed: buzz, and show it one last time
-67 2B ; 86 LDV.7.2B  =
-97    ; 88 LDA.7     So that step 38 starts over
-05    ; 89 SIG
-05    ; 90 SIG
-12 28 ; 91 GTO.28
+            LDV.7.2B          ; =
+            LDA.7             ; So that the check after "show" starts over
+            SIG
+            SIG
+            GTO.show
