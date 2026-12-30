@@ -1,24 +1,31 @@
 ; Creepy Crawler 2
 ; Like Creepy Crawler, with a random graphic each time.
 
-62 13 ; 00 LDV.2.13
+; Set up
+62 13 ; 00 LDV.2.13  The step where the graphics start
+
+; Pick a position and a graphic from one random number
 08    ; 02 RND
-BB    ; 03 UNP.B
+BB    ; 03 UNP.B     First digit is the position, second picks the graphic
 9C    ; 04 LDA.C
-E2    ; 05 ADD.2
-AC    ; 06 STO.C
-09    ; 07 MOV
+E2    ; 05 ADD.2     Turn the second digit into a step number
+AC    ; 06 STO.C     MOV reads the step in C
+
+; Draw it, and repeat
+09    ; 07 MOV       Load the graphic
 0B    ; 08 OTA
 05    ; 09 SIG
 00    ; 10 NOP
 12 02 ; 11 GTO.02
-32    ; 13 data
-33    ; 14 data
-3A    ; 15 data
-34    ; 16 data
-35    ; 17 data
-37    ; 18 data
-3D    ; 19 data
-3E    ; 20 data
-36    ; 21 data
-3C    ; 22 data
+
+; The graphics
+32    ; 13 data      Man facing right
+33    ; 14 data      Man walking right
+3A    ; 15 data      Man facing front
+34    ; 16 data      Man walking left
+35    ; 17 data      Man facing left
+37    ; 18 data      Tree
+3D    ; 19 data      Airplane
+3E    ; 20 data      Ship
+36    ; 21 data      Arrow
+3C    ; 22 data      Submarine

@@ -1,42 +1,53 @@
 ; One Digit Division
 ; Press two digits to divide the first by the second. +R means a remainder.
+; It subtracts the second number from the first until it no longer fits.
+; The first number must be at least as big as the second.
 
-63 00 ; 00 LDV.3.00
-6B 00 ; 02 LDV.B.00
-70    ; 04 INP.0
+; Read and show the problem
+63 00 ; 00 LDV.3.00  3 counts the subtractions, which is the answer
+6B 00 ; 02 LDV.B.00  Start at the left
+70    ; 04 INP.0     First number
 C0    ; 05 OUT.0
-69 2A ; 06 LDV.9.2A
+69 2A ; 06 LDV.9.2A  ÷
 C9    ; 08 OUT.9
-71    ; 09 INP.1
+71    ; 09 INP.1     Second number
 C1    ; 10 OUT.1
-6A 2B ; 11 LDV.A.2B
+6A 2B ; 11 LDV.A.2B  =
 CA    ; 13 OUT.A
+
+; Subtract once, and count it
 91    ; 14 LDA.1
-D0    ; 15 SUB.0
-A0    ; 16 STO.0
+D0    ; 15 SUB.0     First number minus second
+A0    ; 16 STO.0     0 holds what is left
 93    ; 17 LDA.3
 03    ; 18 INC
 A3    ; 19 STO.3
+
+; See if it still fits
 90    ; 20 LDA.0
-13 40 ; 21 BRZ.40
+13 40 ; 21 BRZ.40    Nothing left
 91    ; 23 LDA.1
-50 28 ; 24 BLS.0.28
-12 15 ; 26 GTO.15
+50 28 ; 24 BLS.0.28  Less than the second number is left
+12 15 ; 26 GTO.15    It still fits
+
+; Show the answer, with a remainder
 93    ; 28 LDA.3
-B4    ; 29 UNP.4
+B4    ; 29 UNP.4     Split the answer into two digits, in 4 and 5
 C4    ; 30 OUT.4
 C5    ; 31 OUT.5
-66 10 ; 32 LDV.6.10
-67 13 ; 34 LDV.7.13
+66 10 ; 32 LDV.6.10  +
+67 13 ; 34 LDV.7.13  R
 C6    ; 36 OUT.6
 C7    ; 37 OUT.7
-12 00 ; 38 GTO.00
+12 00 ; 38 GTO.00    Repeat
+
+; Show the answer, with no remainder
 93    ; 40 LDA.3
-B4    ; 41 UNP.4
+B4    ; 41 UNP.4     Split the answer into two digits, in 4 and 5
 C4    ; 42 OUT.4
 C5    ; 43 OUT.5
-66 0C ; 44 LDV.6.0C
+66 0C ; 44 LDV.6.0C  Blanks, to erase an earlier +R
 67 0C ; 46 LDV.7.0C
 C6    ; 48 OUT.6
 C7    ; 49 OUT.7
-12 00 ; 50 GTO.00
+12 00 ; 50 GTO.00    Repeat

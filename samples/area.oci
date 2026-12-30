@@ -1,61 +1,79 @@
 ; Go to Subroutine and Return
 ; Areas. Press the base, the height, then 1 for a rectangle or 2 for a triangle.
+; The manual's example of subroutines: both shapes share the multiplication.
 
-6B 00 ; 00 LDV.B.00
-61 01 ; 02 LDV.1.01
-62 02 ; 04 LDV.2.02
-73    ; 06 INP.3
-74    ; 07 INP.4
-04    ; 08 INA
+; Set up
+6B 00 ; 00 LDV.B.00  Start at the left
+61 01 ; 02 LDV.1.01  Rectangle. The multiplication also uses this 1
+62 02 ; 04 LDV.2.02  Triangle
+
+; Read the measurements and the shape
+73    ; 06 INP.3     Base
+74    ; 07 INP.4     Height
+04    ; 08 INA       Shape
 31 13 ; 09 BEQ.1.13
 32 20 ; 11 BEQ.2.20
-14 66 ; 13 GTS.66
-B5    ; 15 UNP.5
+
+; Rectangle: base times height
+14 66 ; 13 GTS.66    Multiply
+B5    ; 15 UNP.5     Split the answer into two digits, in 5 and 6
 C5    ; 16 OUT.5
 C6    ; 17 OUT.6
 12 58 ; 18 GTO.58
-14 66 ; 20 GTS.66
-00    ; 22 NOP
-A3    ; 23 STO.3
-64 02 ; 24 LDV.4.02
-67 00 ; 26 LDV.7.00
+
+; Triangle: base times height, divided by 2
+14 66 ; 20 GTS.66    Multiply
+00    ; 22 NOP       Does nothing
+A3    ; 23 STO.3     3 holds what is left to divide
+64 02 ; 24 LDV.4.02  Divide by 2
+67 00 ; 26 LDV.7.00  7 counts the subtractions, which is the answer
 94    ; 28 LDA.4
+
+; Divide by subtracting 2 at a time
 D3    ; 29 SUB.3
 A3    ; 30 STO.3
 97    ; 31 LDA.7
 03    ; 32 INC
 A7    ; 33 STO.7
 93    ; 34 LDA.3
-13 54 ; 35 BRZ.54
+13 54 ; 35 BRZ.54    Nothing left
 94    ; 37 LDA.4
-53 42 ; 38 BLS.3.42
-12 29 ; 40 GTO.29
+53 42 ; 38 BLS.3.42  Less than 2 is left
+12 29 ; 40 GTO.29    Subtract again
+
+; Show the answer, with a remainder
 97    ; 42 LDA.7
-B8    ; 43 UNP.8
+B8    ; 43 UNP.8     Split the answer into two digits, in 8 and 9
 C8    ; 44 OUT.8
 C9    ; 45 OUT.9
-6E 10 ; 46 LDV.E.10
-6F 13 ; 48 LDV.F.13
+6E 10 ; 46 LDV.E.10  +
+6F 13 ; 48 LDV.F.13  R
 CE    ; 50 OUT.E
 CF    ; 51 OUT.F
 12 58 ; 52 GTO.58
+
+; Show the answer, with no remainder
 97    ; 54 LDA.7
-B8    ; 55 UNP.8
+B8    ; 55 UNP.8     Split the answer into two digits, in 8 and 9
 C8    ; 56 OUT.8
 C9    ; 57 OUT.9
-6E 0C ; 58 LDV.E.0C
+
+; Erase an earlier +R, and start again
+6E 0C ; 58 LDV.E.0C  Blanks
 6F 0C ; 60 LDV.F.0C
 CE    ; 62 OUT.E
 CF    ; 63 OUT.F
 12 00 ; 64 GTO.00
-93    ; 66 LDA.3
-E3    ; 67 ADD.3
-A5    ; 68 STO.5
+
+; Subroutine: multiply 3 by 4, leaving the answer in 5 and the accumulator
+93    ; 66 LDA.3     The total so far is the base
+E3    ; 67 ADD.3     Add the base once more
+A5    ; 68 STO.5     5 holds the total
 94    ; 69 LDA.4
-02    ; 70 DEC
+02    ; 70 DEC       Count the height down
 A4    ; 71 STO.4
-31 77 ; 72 BEQ.1.77
-95    ; 74 LDA.5
+31 77 ; 72 BEQ.1.77  Stop when the count is 1
+95    ; 74 LDA.5     Carry on with the total
 12 67 ; 75 GTO.67
-95    ; 77 LDA.5
+95    ; 77 LDA.5     Return the total
 07    ; 78 RET

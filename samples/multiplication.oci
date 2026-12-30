@@ -1,27 +1,36 @@
 ; One Digit Multiplication
 ; Press two digits to multiply them.
+; It adds the first number to itself, counting the second number down to 1.
+; For 0 and 1 the count wraps from 00 to 99, and the answer still comes out right.
 
-6B 00 ; 00 LDV.B.00
-70    ; 02 INP.0
+; Read and show the problem
+6B 00 ; 00 LDV.B.00  Start at the left
+70    ; 02 INP.0     First number
 C0    ; 03 OUT.0
-66 29 ; 04 LDV.6.29
+66 29 ; 04 LDV.6.29  ×
 C6    ; 06 OUT.6
-71    ; 07 INP.1
+71    ; 07 INP.1     Second number, which is also the count
 C1    ; 08 OUT.1
-67 2B ; 09 LDV.7.2B
+67 2B ; 09 LDV.7.2B  =
 C7    ; 11 OUT.7
-90    ; 12 LDA.0
+
+; Add the first number once more
+90    ; 12 LDA.0     The total so far is the first number
 E0    ; 13 ADD.0
-A2    ; 14 STO.2
+A2    ; 14 STO.2     2 holds the total
+
+; Count down
 91    ; 15 LDA.1
 02    ; 16 DEC
 A1    ; 17 STO.1
-63 01 ; 18 LDV.3.01
+63 01 ; 18 LDV.3.01  Stop when the count is 1
 33 25 ; 20 BEQ.3.25
-92    ; 22 LDA.2
-12 13 ; 23 GTO.13
+92    ; 22 LDA.2     Carry on with the total
+12 13 ; 23 GTO.13    Not 12, which would lose the total
+
+; Show the answer
 92    ; 25 LDA.2
-B4    ; 26 UNP.4
+B4    ; 26 UNP.4     Split the total into two digits, in 4 and 5
 C4    ; 27 OUT.4
 C5    ; 28 OUT.5
-12 00 ; 29 GTO.00
+12 00 ; 29 GTO.00    Repeat

@@ -1,12 +1,15 @@
 ; Creepy Crawler
 ; A man flashes and buzzes at random positions.
 
-60 3A ; 00 LDV.0.3A
-61 0C ; 02 LDV.1.0C
-6B 00 ; 04 LDV.B.00
-C0    ; 06 OUT.0
-C1    ; 07 OUT.1
+; Set up
+60 3A ; 00 LDV.0.3A  The man
+61 0C ; 02 LDV.1.0C  A blank
+6B 00 ; 04 LDV.B.00  Start at the left
+
+; Draw the man and a blank, then move somewhere random
+C0    ; 06 OUT.0     Draw the man
+C1    ; 07 OUT.1     Erase whatever is to his right
 05    ; 08 SIG
 08    ; 09 RND
-BB    ; 10 UNP.B
-12 06 ; 11 GTO.06
+BB    ; 10 UNP.B     First digit is the new position. The second, in C, is unused
+12 06 ; 11 GTO.06    Repeat

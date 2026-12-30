@@ -1,91 +1,113 @@
 ; Message
 ; Press 1 to 6 to show a message.
+; To write your own, change the messages from step 30 on, and the table at step 91.
 
-60 90 ; 00 LDV.0.90
-61 0C ; 02 LDV.1.0C
+; Set up
+60 90 ; 00 LDV.0.90  The table starts just after step 90
+61 0C ; 02 LDV.1.0C  Blank
+
+; Read a number, and look up where its message starts
 04    ; 04 INA
-E0    ; 05 ADD.0
+E0    ; 05 ADD.0     Message 1 is at step 91, and so on
 AC    ; 06 STO.C
-09    ; 07 MOV
-AC    ; 08 STO.C
-6B 00 ; 09 LDV.B.00
-62 11 ; 11 LDV.2.11
-63 00 ; 13 LDV.3.00
+09    ; 07 MOV       MOV reads the step in C
+AC    ; 08 STO.C     C is now the start of the message
+
+; Erase the screen
+6B 00 ; 09 LDV.B.00  Start at the left
+62 11 ; 11 LDV.2.11  Screen positions to erase
+63 00 ; 13 LDV.3.00  00 ends the count, and also ends a message
 91    ; 15 LDA.1
-0B    ; 16 OTA
+0B    ; 16 OTA       Erase one position
 92    ; 17 LDA.2
-02    ; 18 DEC
+02    ; 18 DEC       Count down
 A2    ; 19 STO.2
-23 15 ; 20 BNE.3.15
-6B 00 ; 22 LDV.B.00
-09    ; 24 MOV
-33 04 ; 25 BEQ.3.04
+23 15 ; 20 BNE.3.15  Until the count is 00
+
+; Show the message, one symbol at a time
+6B 00 ; 22 LDV.B.00  Back to the left
+09    ; 24 MOV       Load the next symbol. MOV also adds 1 to C
+33 04 ; 25 BEQ.3.04  End of the message
 0B    ; 27 OTA
-12 24 ; 28 GTO.24
-1D    ; 30 data
-12    ; 31 data
-0E    ; 32 data
-0E    ; 33 data
-17    ; 34 data
-00    ; 35 data
-14    ; 36 data
-20    ; 37 data
-1F    ; 38 data
-12    ; 39 data
-0C    ; 40 data
-20    ; 41 data
-0C    ; 42 data
-0E    ; 43 data
-17    ; 44 data
-17    ; 45 data
-1F    ; 46 data
-00    ; 47 data
-13    ; 48 data
-12    ; 49 data
-26    ; 50 data
-20    ; 51 data
-13    ; 52 data
-1F    ; 53 data
-20    ; 54 data
-25    ; 55 data
-0E    ; 56 data
-12    ; 57 data
-00    ; 58 data
-2D    ; 59 data
-12    ; 60 data
-11    ; 61 data
-0C    ; 62 data
-1B    ; 63 data
-17    ; 64 data
-13    ; 65 data
-0C    ; 66 data
-07    ; 67 data
-08    ; 68 data
-00    ; 69 data
-18    ; 70 data
-15    ; 71 data
-12    ; 72 data
-19    ; 73 data
-14    ; 74 data
-16    ; 75 data
-17    ; 76 data
-2D    ; 77 data
-19    ; 78 data
-0D    ; 79 data
-00    ; 80 data
-23    ; 81 data
-17    ; 82 data
-26    ; 83 data
-12    ; 84 data
-0C    ; 85 data
-25    ; 86 data
-20    ; 87 data
-23    ; 88 data
-1F    ; 89 data
-00    ; 90 data
-30    ; 91 data
-36    ; 92 data
-48    ; 93 data
-59    ; 94 data
-70    ; 95 data
-81    ; 96 data
+12 24 ; 28 GTO.24    Next symbol
+
+; Message 1: HELLO
+1D    ; 30 data      H
+12    ; 31 data      E
+0E    ; 32 data      L
+0E    ; 33 data      L
+17    ; 34 data      O
+00    ; 35 data      End
+
+; Message 2: TAKE A LOOK
+14    ; 36 data      T
+20    ; 37 data      A
+1F    ; 38 data      K
+12    ; 39 data      E
+0C    ; 40 data      Blank
+20    ; 41 data      A
+0C    ; 42 data      Blank
+0E    ; 43 data      L
+17    ; 44 data      O
+17    ; 45 data      O
+1F    ; 46 data      K
+00    ; 47 data      End
+
+; Message 3: REMARKABLE
+13    ; 48 data      R
+12    ; 49 data      E
+26    ; 50 data      M
+20    ; 51 data      A
+13    ; 52 data      R
+1F    ; 53 data      K
+20    ; 54 data      A
+25    ; 55 data      B
+0E    ; 56 data      L
+12    ; 57 data      E
+00    ; 58 data      End
+
+; Message 4: NEW FOR 78
+2D    ; 59 data      N
+12    ; 60 data      E
+11    ; 61 data      W
+0C    ; 62 data      Blank
+1B    ; 63 data      F
+17    ; 64 data      O
+13    ; 65 data      R
+0C    ; 66 data      Blank
+07    ; 67 data      7
+08    ; 68 data      8
+00    ; 69 data      End
+
+; Message 5: QUESTIONS?
+18    ; 70 data      Q
+15    ; 71 data      U
+12    ; 72 data      E
+19    ; 73 data      S
+14    ; 74 data      T
+16    ; 75 data      I
+17    ; 76 data      O
+2D    ; 77 data      N
+19    ; 78 data      S
+0D    ; 79 data      ?
+00    ; 80 data      End
+
+; Message 6: COME BACK
+23    ; 81 data      C
+17    ; 82 data      O
+26    ; 83 data      M
+12    ; 84 data      E
+0C    ; 85 data      Blank
+25    ; 86 data      B
+20    ; 87 data      A
+23    ; 88 data      C
+1F    ; 89 data      K
+00    ; 90 data      End
+
+; Table: the step where each message starts
+30    ; 91 data      Message 1
+36    ; 92 data      Message 2
+48    ; 93 data      Message 3
+59    ; 94 data      Message 4
+70    ; 95 data      Message 5
+81    ; 96 data      Message 6

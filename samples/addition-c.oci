@@ -1,26 +1,33 @@
 ; Addition C
 ; Like Addition B, but the next key clears the screen and starts another sum.
 
-6B 00 ; 00 LDV.B.00
-70    ; 02 INP.0
+; Read and show the problem
+6B 00 ; 00 LDV.B.00  Start at the left
+70    ; 02 INP.0     First number
 C0    ; 03 OUT.0
-63 10 ; 04 LDV.3.10
+63 10 ; 04 LDV.3.10  +
 C3    ; 06 OUT.3
-04    ; 07 INA
+04    ; 07 INA       Second number
 0B    ; 08 OTA
-63 2B ; 09 LDV.3.2B
+63 2B ; 09 LDV.3.2B  =
 C3    ; 11 OUT.3
+
+; Show the sum
 E0    ; 12 ADD.0
-B1    ; 13 UNP.1
+B1    ; 13 UNP.1     Split the sum into two digits, in 1 and 2
 C1    ; 14 OUT.1
 C2    ; 15 OUT.2
-70    ; 16 INP.0
-6C 0B ; 17 LDV.C.0B
-67 0C ; 19 LDV.7.0C
+
+; Wait for a key, then erase the screen
+70    ; 16 INP.0     This key is also the next problem's first number
+6C 0B ; 17 LDV.C.0B  Screen positions to erase: 0B is 11
+67 0C ; 19 LDV.7.0C  A blank
 9C    ; 21 LDA.C
-64 00 ; 22 LDV.4.00
+64 00 ; 22 LDV.4.00  Count down to 00
 02    ; 24 DEC
-C7    ; 25 OUT.7
-24 24 ; 26 BNE.4.24
-6B 00 ; 28 LDV.B.00
-12 03 ; 30 GTO.03
+C7    ; 25 OUT.7     Erase one position
+24 24 ; 26 BNE.4.24  Until the count is 00
+
+; Start again
+6B 00 ; 28 LDV.B.00  Back to the left
+12 03 ; 30 GTO.03    Not 02, since the first number is already in 0
