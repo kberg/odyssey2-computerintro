@@ -1,0 +1,61 @@
+; Go to Subroutine and Return
+; Areas. Press the base, the height, then 1 for a rectangle or 2 for a triangle.
+
+6B 00 ; 00 LDV.B.00
+61 01 ; 02 LDV.1.01
+62 02 ; 04 LDV.2.02
+73    ; 06 INP.3
+74    ; 07 INP.4
+04    ; 08 INA
+31 13 ; 09 BEQ.1.13
+32 20 ; 11 BEQ.2.20
+14 66 ; 13 GTS.66
+B5    ; 15 UNP.5
+C5    ; 16 OUT.5
+C6    ; 17 OUT.6
+12 58 ; 18 GTO.58
+14 66 ; 20 GTS.66
+00    ; 22 NOP
+A3    ; 23 STO.3
+64 02 ; 24 LDV.4.02
+67 00 ; 26 LDV.7.00
+94    ; 28 LDA.4
+D3    ; 29 SUB.3
+A3    ; 30 STO.3
+97    ; 31 LDA.7
+03    ; 32 INC
+A7    ; 33 STO.7
+93    ; 34 LDA.3
+13 54 ; 35 BRZ.54
+94    ; 37 LDA.4
+53 42 ; 38 BLS.3.42
+12 29 ; 40 GTO.29
+97    ; 42 LDA.7
+B8    ; 43 UNP.8
+C8    ; 44 OUT.8
+C9    ; 45 OUT.9
+6E 10 ; 46 LDV.E.10
+6F 13 ; 48 LDV.F.13
+CE    ; 50 OUT.E
+CF    ; 51 OUT.F
+12 58 ; 52 GTO.58
+97    ; 54 LDA.7
+B8    ; 55 UNP.8
+C8    ; 56 OUT.8
+C9    ; 57 OUT.9
+6E 0C ; 58 LDV.E.0C
+6F 0C ; 60 LDV.F.0C
+CE    ; 62 OUT.E
+CF    ; 63 OUT.F
+12 00 ; 64 GTO.00
+93    ; 66 LDA.3
+E3    ; 67 ADD.3
+A5    ; 68 STO.5
+94    ; 69 LDA.4
+02    ; 70 DEC
+A4    ; 71 STO.4
+31 77 ; 72 BEQ.1.77
+95    ; 74 LDA.5
+12 67 ; 75 GTO.67
+95    ; 77 LDA.5
+07    ; 78 RET

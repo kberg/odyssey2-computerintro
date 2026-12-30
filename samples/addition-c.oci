@@ -1,0 +1,26 @@
+; Addition C
+; Like Addition B, but the next key clears the screen and starts another sum.
+
+6B 00 ; 00 LDV.B.00
+70    ; 02 INP.0
+C0    ; 03 OUT.0
+63 10 ; 04 LDV.3.10
+C3    ; 06 OUT.3
+04    ; 07 INA
+0B    ; 08 OTA
+63 2B ; 09 LDV.3.2B
+C3    ; 11 OUT.3
+E0    ; 12 ADD.0
+B1    ; 13 UNP.1
+C1    ; 14 OUT.1
+C2    ; 15 OUT.2
+70    ; 16 INP.0
+6C 0B ; 17 LDV.C.0B
+67 0C ; 19 LDV.7.0C
+9C    ; 21 LDA.C
+64 00 ; 22 LDV.4.00
+02    ; 24 DEC
+C7    ; 25 OUT.7
+24 24 ; 26 BNE.4.24
+6B 00 ; 28 LDV.B.00
+12 03 ; 30 GTO.03

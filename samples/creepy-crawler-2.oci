@@ -1,0 +1,24 @@
+; Creepy Crawler 2
+; Like Creepy Crawler, with a random graphic each time.
+
+62 13 ; 00 LDV.2.13
+08    ; 02 RND
+BB    ; 03 UNP.B
+9C    ; 04 LDA.C
+E2    ; 05 ADD.2
+AC    ; 06 STO.C
+09    ; 07 MOV
+0B    ; 08 OTA
+05    ; 09 SIG
+00    ; 10 NOP
+12 02 ; 11 GTO.02
+32    ; 13 data
+33    ; 14 data
+3A    ; 15 data
+34    ; 16 data
+35    ; 17 data
+37    ; 18 data
+3D    ; 19 data
+3E    ; 20 data
+36    ; 21 data
+3C    ; 22 data

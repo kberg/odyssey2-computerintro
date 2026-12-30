@@ -1,0 +1,17 @@
+; Addition B
+; Press two digits to see the whole sum, as in 7+8=15.
+
+70    ; 00 INP.0
+04    ; 01 INA
+6B 00 ; 02 LDV.B.00
+C0    ; 04 OUT.0
+63 10 ; 05 LDV.3.10
+C3    ; 07 OUT.3
+0B    ; 08 OTA
+63 2B ; 09 LDV.3.2B
+C3    ; 11 OUT.3
+E0    ; 12 ADD.0
+B1    ; 13 UNP.1
+C1    ; 14 OUT.1
+C2    ; 15 OUT.2
+12 00 ; 16 GTO.00

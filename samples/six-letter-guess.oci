@@ -1,0 +1,65 @@
+; Six Letter Guess
+; One player types a secret six letter word, then the other guesses letters.
+
+67 01 ; 00 LDV.7.01
+6B 00 ; 02 LDV.B.00
+79    ; 04 INP.9
+61 27 ; 05 LDV.1.27
+C1    ; 07 OUT.1
+7A    ; 08 INP.A
+62 27 ; 09 LDV.2.27
+C2    ; 11 OUT.2
+7C    ; 12 INP.C
+63 27 ; 13 LDV.3.27
+C3    ; 15 OUT.3
+7D    ; 16 INP.D
+64 27 ; 17 LDV.4.27
+C4    ; 19 OUT.4
+7E    ; 20 INP.E
+65 27 ; 21 LDV.5.27
+C5    ; 23 OUT.5
+7F    ; 24 INP.F
+66 27 ; 25 LDV.6.27
+C6    ; 27 OUT.6
+6B 00 ; 28 LDV.B.00
+C1    ; 30 OUT.1
+C2    ; 31 OUT.2
+C3    ; 32 OUT.3
+00    ; 33 NOP
+C4    ; 34 OUT.4
+C5    ; 35 OUT.5
+C6    ; 36 OUT.6
+00    ; 37 NOP
+37 00 ; 38 BEQ.7.00
+04    ; 40 INA
+39 55 ; 41 BEQ.9.55
+3A 58 ; 43 BEQ.A.58
+3C 61 ; 45 BEQ.C.61
+3D 64 ; 47 BEQ.D.64
+3E 67 ; 49 BEQ.E.67
+3F 70 ; 51 BEQ.F.70
+12 71 ; 53 GTO.71
+A1    ; 55 STO.1
+12 43 ; 56 GTO.43
+A2    ; 58 STO.2
+12 45 ; 59 GTO.45
+A3    ; 61 STO.3
+12 47 ; 62 GTO.47
+A4    ; 64 STO.4
+12 49 ; 65 GTO.49
+A5    ; 67 STO.5
+12 51 ; 68 GTO.51
+A6    ; 70 STO.6
+68 27 ; 71 LDV.8.27
+98    ; 73 LDA.8
+31 28 ; 74 BEQ.1.28
+32 28 ; 76 BEQ.2.28
+33 28 ; 78 BEQ.3.28
+34 28 ; 80 BEQ.4.28
+35 28 ; 82 BEQ.5.28
+36 28 ; 84 BEQ.6.28
+67 2B ; 86 LDV.7.2B
+97    ; 88 LDA.7
+05    ; 89 SIG
+05    ; 90 SIG
+12 28 ; 91 GTO.28

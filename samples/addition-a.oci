@@ -1,0 +1,11 @@
+; Addition A
+; Press two digits to see their sum.
+
+70    ; 00 INP.0
+04    ; 01 INA
+E0    ; 02 ADD.0
+B1    ; 03 UNP.1
+6B 00 ; 04 LDV.B.00
+C1    ; 06 OUT.1
+C2    ; 07 OUT.2
+12 00 ; 08 GTO.00

@@ -1,0 +1,42 @@
+; One Digit Division
+; Press two digits to divide the first by the second. +R means a remainder.
+
+63 00 ; 00 LDV.3.00
+6B 00 ; 02 LDV.B.00
+70    ; 04 INP.0
+C0    ; 05 OUT.0
+69 2A ; 06 LDV.9.2A
+C9    ; 08 OUT.9
+71    ; 09 INP.1
+C1    ; 10 OUT.1
+6A 2B ; 11 LDV.A.2B
+CA    ; 13 OUT.A
+91    ; 14 LDA.1
+D0    ; 15 SUB.0
+A0    ; 16 STO.0
+93    ; 17 LDA.3
+03    ; 18 INC
+A3    ; 19 STO.3
+90    ; 20 LDA.0
+13 40 ; 21 BRZ.40
+91    ; 23 LDA.1
+50 28 ; 24 BLS.0.28
+12 15 ; 26 GTO.15
+93    ; 28 LDA.3
+B4    ; 29 UNP.4
+C4    ; 30 OUT.4
+C5    ; 31 OUT.5
+66 10 ; 32 LDV.6.10
+67 13 ; 34 LDV.7.13
+C6    ; 36 OUT.6
+C7    ; 37 OUT.7
+12 00 ; 38 GTO.00
+93    ; 40 LDA.3
+B4    ; 41 UNP.4
+C4    ; 42 OUT.4
+C5    ; 43 OUT.5
+66 0C ; 44 LDV.6.0C
+67 0C ; 46 LDV.7.0C
+C6    ; 48 OUT.6
+C7    ; 49 OUT.7
+12 00 ; 50 GTO.00
