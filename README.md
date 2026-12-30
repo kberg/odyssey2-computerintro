@@ -1,7 +1,7 @@
 # Computer Intro!
 
 An emulator for the computer inside the Odyssey 2 *Computer Intro!* cartridge.
-It replaces a Java version from 2009, which is in the git history up to 1e0c01c.
+It replaces a Java version from 2009, which is on the `java` branch.
 
 ## Playing
 
